@@ -1,0 +1,91 @@
+/* Notas do Dia — tokens herdados do My Planner 2027, mais o azul-acinzentado das referências. Componentes só usam var(--*). */
+:root {
+  /* ── Paleta base (identidade, não alterar) ── */
+  --rose-mist: #F9D0D6;
+  --wine-passion: #6A0B23;
+  --pearl-embrace: #F5F0ED;
+  --classic-valentine: #DA9EA6;
+
+  /* ── Derivados (só estados, bordas, divisores, texto acessível) ── */
+  --wine-deep: #520818;      /* hover/pressed do vinho */
+  --wine-soft: #8E3B55;      /* categoria / ícone secundário */
+  --valentine-ink: #9A4F5B;  /* Valentine legível como texto: 5.1:1 sobre pearl */
+  --rose-blush: #FCE6E9;     /* hover de superfícies rosa */
+  --rose-deep: #F2B9C2;      /* borda de superfície rosa */
+  --pearl-light: #FBF8F6;    /* cards sobre o fundo */
+  --pearl-deep: #E9DFDA;     /* divisores e bordas neutras */
+  --steel-blue: #A9BCD6;     /* terceira cor (listras, fita, papel): só superfície, nunca texto */
+
+  /* ── Papéis semânticos ── */
+  --bg: var(--pearl-embrace);
+  --surface: var(--pearl-light);
+  --surface-accent: var(--rose-mist);
+  --surface-accent-hover: var(--rose-blush);
+  --border: var(--pearl-deep);
+  --border-accent: var(--rose-deep);
+  --text: #3A1A22;           /* corpo: 13:1 sobre pearl */
+  --text-muted: #806068;     /* apoio: 4.9:1 sobre pearl */
+  --text-strong: var(--wine-passion);
+  --accent: var(--wine-passion);
+  --accent-hover: var(--wine-deep);
+  --on-accent: var(--pearl-embrace);
+  --detail: var(--classic-valentine); /* só formas/linhas, nunca texto (2:1) */
+  --rule: var(--pearl-deep);          /* fio de pauta das páginas */
+  --rule-strong: var(--rose-deep);    /* fio de topo de página / lombada */
+  --ring: #C26C7B;                    /* contorno de controle vazio: 3.2:1 sobre pearl (valentine dava 2:1) */
+  --focus-ring: 0 0 0 3px var(--pearl-embrace), 0 0 0 5px var(--classic-valentine);
+
+
+  /* ── Tipografia ── */
+  --font-display: 'Playfair Display', 'Times New Roman', serif;   /* ref. Aima */
+  --font-serif: 'DM Serif Display', Georgia, serif;             /* ref. Sannie */
+  --font-script: 'Pinyon Script', cursive;                        /* ref. Winston — só decorativo */
+  --font-accent: 'Great Vibes', cursive;                          /* ref. Charissa — frases curtas */
+  --font-sans: 'Jost', system-ui, -apple-system, sans-serif;      /* todo texto funcional */
+
+  --text-display: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+  --text-h1: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --text-h2: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --text-h3: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-small: 0.8125rem;
+  --text-micro: 0.6875rem;
+  --text-script: clamp(1.875rem, 1.6rem + 1vw, 2.5rem); /* Great Vibes tem x-height baixa */
+
+  --leading-tight: 1.1;
+  --leading-body: 1.55;
+  --tracking-caps: 0.14em;
+
+  /* ── Espaçamento (base 4) ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ── Raios ── */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* ── Sombras (tingidas de vinho, nunca cinza) ── */
+  --shadow-xs: 0 1px 2px rgb(106 11 35 / 0.06);
+  --shadow-sm: 0 2px 8px rgb(106 11 35 / 0.06), 0 1px 2px rgb(106 11 35 / 0.04);
+  --shadow-md: 0 12px 32px -12px rgb(106 11 35 / 0.18);
+
+  /* ── Movimento ── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+
+  /* ── Layout ── */
+  --sheet-max: 640px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; }
+}

@@ -1,0 +1,102 @@
+/* Papelaria das referências (docs/referencias): quadriculado, listras, espiral, etiquetas, post-it com fita, papel rasgado.
+   Tudo em CSS; texto sempre sobre superfície lisa para manter o contraste. */
+
+/* Fundo da página: papel quadriculado fino, como o nectar */
+.paper-grid {
+  background-color: var(--pearl-embrace);
+  background-image:
+    linear-gradient(to right, rgb(218 158 166 / 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(218 158 166 / 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Faixa de listras verticais largas (Digital Wave): vinho fica para o texto, as listras são azul e pérola */
+.stripes {
+  background-color: var(--pearl-embrace);
+  background-image: repeating-linear-gradient(to right, var(--steel-blue) 0 26px, transparent 26px 52px);
+}
+
+/* Borda de baixo rasgada: um zigue-zague irregular recortado na própria caixa */
+.torn-bottom {
+  --torn: 10px;
+  padding-bottom: calc(var(--torn) + var(--space-2));
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), 96% 100%, 91% calc(100% - 8px), 85% calc(100% - 2px), 79% calc(100% - 9px),
+    72% calc(100% - 3px), 66% calc(100% - 10px), 59% calc(100% - 1px), 52% calc(100% - 7px), 46% 100%, 39% calc(100% - 9px),
+    33% calc(100% - 2px), 26% calc(100% - 8px), 19% 100%, 12% calc(100% - 7px), 6% calc(100% - 1px), 0 calc(100% - 9px));
+}
+
+/* Folha de caderno espiral (Fazer): furos e argolas à esquerda, pauta vem das linhas .ruled */
+.sheet-spiral {
+  position: relative;
+  padding: var(--space-4) var(--space-4) var(--space-4) 44px;
+  border: 1px solid var(--pearl-deep);
+  border-radius: var(--radius-md);
+  background-color: var(--pearl-light);
+  box-shadow: var(--shadow-xs);
+}
+.sheet-spiral::before {
+  content: ''; position: absolute; inset: 14px auto 14px -6px; width: 28px;
+  /* por argola (26px): um furo no papel e um arame que passa da borda até ele */
+  background-image:
+    radial-gradient(circle at 21px 13px, var(--pearl-deep) 0 4.5px, transparent 5px),
+    linear-gradient(to bottom, transparent 0 11px, var(--wine-soft) 11px 14px, transparent 14px);
+  background-size: 28px 26px, 22px 26px;
+  background-repeat: repeat-y;
+  pointer-events: none;
+}
+
+/* Etiqueta em pílula (Falar com): uma por pessoa, levemente torta como adesivo */
+.tag-pill {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 4px var(--space-4);
+  border: 1.5px solid var(--wine-passion);
+  border-radius: var(--radius-pill);
+  background: var(--pearl-light);
+  color: var(--wine-passion);
+  font-family: var(--font-sans); font-size: var(--text-small); font-weight: 500; letter-spacing: 0.02em;
+  transform: rotate(-1.5deg);
+}
+.tag-pill--blue { border-style: dashed; border-color: var(--wine-soft); background: var(--steel-blue); color: var(--text); }
+
+/* Post-it com fita (Fim do dia) */
+.postit {
+  position: relative;
+  padding: var(--space-6) var(--space-5) var(--space-4);
+  border-radius: 4px 4px var(--radius-md) 4px;
+  background: var(--rose-mist);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(0.6deg);
+}
+.postit::before {
+  content: ''; position: absolute; top: -10px; left: 50%; width: 92px; height: 24px;
+  background: rgb(169 188 214 / 0.75);
+  transform: translateX(-50%) rotate(-3deg);
+  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
+}
+.postit > * { transform: rotate(-0.6deg); } /* o papel é torto, o texto não */
+/* Hora de fechar o dia: o post-it vira vinho, e os tokens locais mantêm controles e texto legíveis */
+.postit--alert {
+  background: #6A0B23; /* literal: --wine-passion é redefinido logo abaixo para os filhos */
+  --text: var(--pearl-embrace);
+  --text-muted: var(--rose-mist);
+  --text-strong: var(--pearl-embrace);
+  --valentine-ink: var(--rose-mist);
+  --ring: var(--rose-mist);
+  --accent: var(--pearl-embrace);
+  --on-accent: var(--wine-passion);
+  --rule: rgb(249 208 214 / 0.3);
+  --rose-blush: rgb(249 208 214 / 0.16);
+  --wine-passion: var(--pearl-embrace);
+  color: var(--text);
+}
+
+/* Etiqueta de atraso: chama atenção sem punir */
+.age { display: inline-flex; align-items: center; padding: 1px var(--space-2); border-radius: var(--radius-pill); font-size: var(--text-micro); font-weight: 500; letter-spacing: 0.02em; white-space: nowrap; }
+.age-1 { border: 1.5px solid var(--ring); color: var(--valentine-ink); }
+.age-2 { background: var(--rose-mist); color: #6A0B23; }
+.age-3 { background: #6A0B23; color: #F5F0ED; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tag-pill, .postit, .postit > *, .postit::before { transform: none; }
+  .postit::before { transform: translateX(-50%); }
+}

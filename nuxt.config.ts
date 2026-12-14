@@ -25,5 +25,8 @@ export default defineNuxtConfig({
     '@fontsource/jost/400.css',
     '@fontsource/jost/500.css',
     '@fontsource/jost/600.css',
+    '~/assets/css/tokens.css',
+    '~/assets/css/base.css',
+    '~/assets/css/paper.css',
   ],
 })
