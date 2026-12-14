@@ -10,6 +10,12 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'pt-BR' },
       title: 'Notas do Dia',
       titleTemplate: '%s · Notas do Dia',
+      meta: [{ name: 'theme-color', content: '#6A0B23' }],
+      link: [
+        { rel: 'manifest', href: '/notas-do-dia/manifest.webmanifest' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/notas-do-dia/icon.svg' },
+        { rel: 'apple-touch-icon', href: '/notas-do-dia/apple-touch-icon.png' },
+      ],
     },
   },
   // Fontes servidas pelo próprio app (funciona offline), as mesmas do My Planner
