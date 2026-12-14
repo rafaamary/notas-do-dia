@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import { equal } from 'node:assert/strict'
-import { isReminderTime, shouldNotify, msUntilReminder } from './reminder.ts'
+import { isReminderTime, shouldNotify } from './reminder.ts'
 import type { Settings } from './storage.ts'
 
 const s: Settings = { reminderTime: '18:00', lastNotifiedOn: null, lastKind: 'fazer' }
@@ -12,5 +12,3 @@ test('não avisa sem itens', () => equal(shouldNotify(new Date(2026, 11, 14, 18,
 test('recarregar não repete o aviso', () => equal(shouldNotify(new Date(2026, 11, 14, 18, 1), { ...s, lastNotifiedOn: '2026-12-14' }, 2), false))
 test('computador que acordou tarde ainda avisa', () => equal(shouldNotify(new Date(2026, 11, 14, 22, 0), { ...s, lastNotifiedOn: '2026-12-13' }, 1), true))
 test('não avisa antes do horário', () => equal(shouldNotify(new Date(2026, 11, 14, 9, 0), s, 3), false))
-test('tempo até o horário', () => equal(msUntilReminder(new Date(2026, 11, 14, 17, 0), '18:00'), 3_600_000))
-test('horário de hoje já passou', () => equal(msUntilReminder(new Date(2026, 11, 14, 19, 0), '18:00'), null))

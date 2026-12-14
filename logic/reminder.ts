@@ -12,7 +12,3 @@ export const isReminderTime = (now: Date, reminderTime: string) => now >= remind
 export const shouldNotify = (now: Date, s: Settings, openFim: number) =>
   openFim > 0 && isReminderTime(now, s.reminderTime) && s.lastNotifiedOn !== todayISO(now)
 
-export function msUntilReminder(now: Date, reminderTime: string) {
-  const ms = reminderAt(now, reminderTime).getTime() - now.getTime()
-  return ms > 0 ? ms : null
-}
