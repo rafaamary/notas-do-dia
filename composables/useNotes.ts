@@ -1,39 +1,39 @@
 import { todayISO } from '~/logic/dates.ts'
 import { parseEntry, resolvePerson, type Kind, type Note } from '~/logic/notes.ts'
-import { CORRUPT_KEY, STORAGE_KEY, parseStored, type Settings, type State } from '~/logic/storage.ts'
+import { STORAGE_KEY, parseStored, type Settings, type State } from '~/logic/storage.ts'
+import { createStore } from '~/logic/store.ts'
 
-// Um estado só para o app inteiro (como useToast); o localStorage é a fonte de verdade entre abas
+// Um estado só para o app inteiro (como useToast); o localStorage é a fonte de verdade entre abas.
+// A regra de ler/gravar está em logic/store.ts; aqui só se espelha o resultado em refs do Vue.
 const state = ref<State>(parseStored(null).state)
 const saveError = ref(false)
 const corrupt = ref(false)
+const blocked = ref(false)
+let store: ReturnType<typeof createStore> | null = null
 let loaded = false
 
+function sync() {
+  if (!store) return
+  state.value = store.state
+  saveError.value = store.saveError
+  corrupt.value = store.corrupt
+  blocked.value = store.blocked
+}
+
 function load() {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  const r = parseStored(raw)
-  // Nunca sobrescrever o que não deu para ler: guarda o texto cru antes de qualquer escrita
-  if (r.corrupt && raw !== null) {
-    try { localStorage.setItem(CORRUPT_KEY, raw) } catch { /* sem espaço: o aviso de corrompido já aparece */ }
-    corrupt.value = true
-  }
-  state.value = r.state
+  store ??= createStore(localStorage)
+  store.load()
+  sync()
 }
 
-function save() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.value))
-    saveError.value = false
-  } catch {
-    saveError.value = true
-  }
-}
-
+// O objeto recebido é o estado relido do localStorage, não o que está na tela
 function mutate(fn: (s: State) => void) {
-  fn(state.value)
-  save()
+  if (!store) return
+  store.mutate(fn)
+  sync()
 }
 
-const find = (id: string) => state.value.notes.find(n => n.id === id)
+const find = (s: State, id: string) => s.notes.find(n => n.id === id)
 
 function rememberPerson(s: State, input: string | null) {
   if (input === null) return null
@@ -65,7 +65,7 @@ export function useNotes() {
 
   function update(id: string, patch: Partial<Pick<Note, 'text' | 'kind' | 'person'>>) {
     mutate(s => {
-      const n = find(id)
+      const n = find(s, id)
       if (!n) return
       if (patch.text !== undefined && patch.text.trim()) n.text = patch.text.trim()
       if (patch.kind) n.kind = patch.kind
@@ -75,12 +75,12 @@ export function useNotes() {
   }
 
   function toggleDone(id: string) {
-    mutate(() => { const n = find(id); if (n) n.doneOn = n.doneOn ? null : todayISO() })
+    mutate(s => { const n = find(s, id); if (n) n.doneOn = n.doneOn ? null : todayISO() })
   }
-  const discard = (id: string) => mutate(() => { const n = find(id); if (n) n.discardedOn = todayISO() })
-  const undiscard = (id: string) => mutate(() => { const n = find(id); if (n) n.discardedOn = null })
+  const discard = (id: string) => mutate(s => { const n = find(s, id); if (n) n.discardedOn = todayISO() })
+  const undiscard = (id: string) => mutate(s => { const n = find(s, id); if (n) n.discardedOn = null })
   const setSettings = (patch: Partial<Settings>) => mutate(s => { Object.assign(s.settings, patch) })
-  const replaceAll = (s: State) => { state.value = s; save() }
+  const replaceAll = (s: State) => { store?.replace(s); sync() }
 
-  return { state: state as Readonly<Ref<State>>, saveError, corrupt, add, update, toggleDone, discard, undiscard, setSettings, replaceAll }
+  return { state: state as Readonly<Ref<State>>, saveError, corrupt, blocked, add, update, toggleDone, discard, undiscard, setSettings, replaceAll }
 }

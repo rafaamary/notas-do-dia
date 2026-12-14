@@ -2,7 +2,7 @@
 import { formatLong } from '~/logic/dates.ts'
 import { sectionNotes, type Kind } from '~/logic/notes.ts'
 
-const { state, saveError, corrupt } = useNotes()
+const { state, saveError, corrupt, blocked } = useNotes()
 const day = useToday()
 const { active } = useReminder()
 
@@ -37,8 +37,9 @@ watch(day, () => { announce.value = 'Novo dia' })
       </nav>
     </header>
 
-    <p v-if="saveError" class="alert" role="alert">Não consegui salvar neste navegador. Exporte suas notas em <NuxtLink to="/ajustes">Ajustes</NuxtLink>.</p>
-    <p v-if="corrupt" class="alert" role="alert">Encontrei dados que não consegui ler. Guardei uma cópia à parte e comecei uma lista vazia.</p>
+    <p v-if="blocked" class="alert" role="alert">Encontrei dados que não consegui ler e não há espaço para guardar uma cópia. Para não perdê-los, nada novo será salvo até liberar espaço no navegador.</p>
+    <p v-else-if="saveError" class="alert" role="alert">Não consegui salvar neste navegador. Exporte suas notas em <NuxtLink to="/ajustes">Ajustes</NuxtLink>.</p>
+    <p v-if="corrupt && !blocked" class="alert" role="alert">Encontrei dados que não consegui ler. Guardei uma cópia à parte e comecei uma lista vazia.</p>
 
     <EntryBar @added="announce = 'Anotação adicionada'" />
     <p class="t-script today__phrase" aria-hidden="true">não esquece, tá?</p>

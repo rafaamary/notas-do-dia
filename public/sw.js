@@ -1,6 +1,6 @@
 // Rede primeiro, cache de reserva: atualiza sozinho quando há internet e abre offline quando não há.
 // As notas não passam por aqui (ficam no localStorage); só os arquivos do app.
-const CACHE = 'notas-do-dia-v1'
+const CACHE = 'notas-do-dia-v1' // o mesmo nome está em plugins/sw.client.ts
 const SCOPE = new URL('./', self.location).href
 
 self.addEventListener('install', e => {

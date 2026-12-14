@@ -15,7 +15,7 @@ defineProps<{ partial?: boolean }>()
 </template>
 
 <style scoped>
-.check { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; cursor: pointer; }
+.check { display: flex; align-items: center; gap: var(--space-3); min-width: 44px; min-height: 44px; cursor: pointer; } /* 44×44 mesmo sem texto visível ao lado */
 .check__input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .check__box {
   flex: none; width: 18px; height: 18px; display: grid; place-items: center;
