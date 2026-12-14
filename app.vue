@@ -1,3 +1,7 @@
+<script setup lang="ts">
+useReminder()
+</script>
+
 <template>
   <div class="paper-grid app">
     <NuxtPage />

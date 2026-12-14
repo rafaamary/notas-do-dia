@@ -4,13 +4,17 @@ import { sectionNotes, type Kind } from '~/logic/notes.ts'
 
 const { state, saveError, corrupt } = useNotes()
 const day = useToday()
+const { active } = useReminder()
 
-const sections: { kind: Kind; title: string }[] = [
+const base: { kind: Kind; title: string }[] = [
   { kind: 'fazer', title: 'Fazer' },
   { kind: 'falar', title: 'Falar com' },
   { kind: 'fim', title: 'No fim do dia' },
 ]
-const lists = computed(() => Object.fromEntries(sections.map(s => [s.kind, sectionNotes(state.value.notes, s.kind, day.value)])) as Record<Kind, ReturnType<typeof sectionNotes>>)
+const lists = computed(() => Object.fromEntries(base.map(s => [s.kind, sectionNotes(state.value.notes, s.kind, day.value)])) as Record<Kind, ReturnType<typeof sectionNotes>>)
+// Na hora de fechar o dia, o post-it sobe para o topo (se ainda tiver algo aberto nele)
+const remind = computed(() => active.value && lists.value.fim.some(n => !n.doneOn))
+const sections = computed(() => remind.value ? [base[2]!, base[0]!, base[1]!] : base)
 const open = computed(() => Object.values(lists.value).flat().filter(n => !n.doneOn).length)
 
 useHead({ title: () => open.value ? `(${open.value}) Hoje` : 'Hoje' })
@@ -39,7 +43,7 @@ watch(day, () => { announce.value = 'Novo dia' })
     <EntryBar @added="announce = 'Anotação adicionada'" />
     <p class="t-script today__phrase" aria-hidden="true">não esquece, tá?</p>
 
-    <NoteSection v-for="s in sections" :key="s.kind" :kind="s.kind" :title="s.title" :notes="lists[s.kind]" :day="day" />
+    <NoteSection v-for="s in sections" :key="s.kind" :kind="s.kind" :title="s.title" :notes="lists[s.kind]" :day="day" :highlight="s.kind === 'fim' && remind" />
 
     <p class="sr-only" aria-live="polite">{{ announce }}</p>
   </main>
